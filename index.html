@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚖️ El Juicio del Corazón ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+position:relative;
+padding:20px;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top right, rgba(255,105,180,0.18), transparent 30%),
+radial-gradient(circle at bottom left, rgba(173,216,230,0.15), transparent 30%);
+z-index:-1;
+}
+
+.floating-hearts span{
+position:fixed;
+display:block;
+color:rgba(255,255,255,0.08);
+animation:float 10s linear infinite;
+font-size:24px;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-10vh) scale(1);
+opacity:0;
+}
+}
+
+.container{
+max-width:950px;
+margin:auto;
+padding:25px;
+background:rgba(255,255,255,0.16);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.18);
+border-radius:30px;
+box-shadow:0 10px 40px rgba(0,0,0,0.45);
+}
+
+.header{
+text-align:center;
+margin-bottom:40px;
+}
+
+.header h1{
+font-size:3rem;
+font-weight:700;
+color:#ff8fc7;
+margin-bottom:15px;
+text-shadow:0 0 12px rgba(255,143,199,0.4);
+}
+
+.header p{
+font-size:1.1rem;
+color:#ffd1ea;
+line-height:1.7;
+}
+
+.question{
+background:rgba(255,255,255,0.14);
+padding:25px;
+border-radius:25px;
+margin-bottom:30px;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.question::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:6px;
+height:100%;
+background:linear-gradient(to bottom,#ff7eb3,#ff4fa3);
+}
+
+.question:hover{
+transform:translateY(-5px);
+background:rgba(255,255,255,0.18);
+}
+
+.question h2{
+font-size:1.2rem;
+margin-bottom:20px;
+color:#ffb6d9;
+line-height:1.8;
+font-weight:600;
+}
+
+.option{
+display:block;
+padding:16px;
+margin:12px 0;
+border-radius:16px;
+background:rgba(255,255,255,0.13);
+cursor:pointer;
+transition:0.3s;
+font-size:1rem;
+color:#ffffff;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.option:hover{
+background:rgba(255,255,255,0.22);
+transform:scale(1.02);
+}
+
+input[type='radio']{
+margin-right:10px;
+transform:scale(1.2);
+accent-color:#ff4fa3;
+}
+
+.btn{
+width:100%;
+padding:18px;
+border:none;
+border-radius:20px;
+font-size:1.1rem;
+font-weight:600;
+background:linear-gradient(45deg,#ff4fa3,#ff85c0);
+color:white;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 8px 20px rgba(255,79,163,0.4);
+}
+
+.btn:hover{
+transform:translateY(-3px) scale(1.02);
+box-shadow:0 12px 30px rgba(255,79,163,0.5);
+}
+
+.final-message{
+display:none;
+margin-top:50px;
+padding:40px;
+background:rgba(255,255,255,0.14);
+border-radius:30px;
+line-height:2;
+animation:fadeIn 1.2s ease;
+position:relative;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.final-message::before{
+content:'❤️';
+position:absolute;
+font-size:180px;
+opacity:0.05;
+right:20px;
+top:20px;
+}
+
+.final-message h2{
+font-size:2.7rem;
+margin-bottom:25px;
+text-align:center;
+color:#ffd6f5;
+font-weight:700;
+}
+
+.final-message p{
+font-size:1.08rem;
+color:#ffffff;
+text-align:justify;
+line-height:2;
+}
+
+.signature{
+margin-top:25px;
+font-style:italic;
+color:#ffd6f5;
+font-size:1.05rem;
+}
+
+input[type='text']{
+width:100%;
+padding:16px;
+border:none;
+border-radius:15px;
+font-size:1rem;
+outline:none;
+background:rgba(255,255,255,0.14);
+color:white;
+margin-bottom:15px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+input[type='text']::placeholder{
+color:#ffd6ea;
+}
+
+#mensajeError{
+display:none;
+color:#ffc2de;
+margin-top:10px;
+font-size:0.95rem;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+
+body{
+padding:12px;
+}
+
+.container{
+padding:18px;
+border-radius:24px;
+}
+
+.header h1{
+font-size:2.2rem;
+}
+
+.header p{
+font-size:1rem;
+}
+
+.question{
+padding:20px;
+}
+
+.question h2{
+font-size:1.05rem;
+}
+
+.option{
+font-size:0.95rem;
+padding:14px;
+}
+
+.final-message{
+padding:25px;
+}
+
+.final-message h2{
+font-size:2rem;
+}
+
+.final-message p{
+font-size:1rem;
+line-height:1.9;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="floating-hearts">
+<span style="left:10%;animation-delay:0s;">❤️</span>
+<span style="left:30%;animation-delay:2s;">⚖️</span>
+<span style="left:50%;animation-delay:4s;">❤️</span>
+<span style="left:70%;animation-delay:6s;">⚖️</span>
+<span style="left:90%;animation-delay:8s;">❤️</span>
+</div>
+
+<div class="container">
+
+<div class="header">
+<h1>⚖️ El Juicio del Corazón ❤️</h1>
+<p>Solo una verdadera abogada podrá resolver este caso especial 😌</p>
+</div>
+
+<div class="question">
+<h2>
+1. En el Derecho Constitucional, ¿cuál es el principio que establece que la Constitución prevalece sobre cualquier otra norma jurídica?
+</h2>
+
+<label class="option">
+<input type="radio" name="q1">
+Principio de legalidad
+</label>
+
+<label class="option">
+<input type="radio" name="q1">
+Principio de jerarquía normativa
+</label>
+
+<label class="option">
+<input type="radio" name="q1">
+Principio de competencia
+</label>
+
+<label class="option">
+<input type="radio" name="q1">
+Principio de razonabilidad
+</label>
+</div>
+
+<div class="question">
+<h2>
+2. Según la teoría general del delito, ¿cuál de los siguientes elementos NO pertenece a la estructura clásica del delito?
+</h2>
+
+<label class="option">
+<input type="radio" name="q2">
+Tipicidad
+</label>
+
+<label class="option">
+<input type="radio" name="q2">
+Antijuridicidad
+</label>
+
+<label class="option">
+<input type="radio" name="q2">
+Punibilidad
+</label>
+
+<label class="option">
+<input type="radio" name="q2">
+Culpabilidad
+</label>
+</div>
+
+<div class="question">
+<h2>
+3. ¿Qué recurso constitucional se interpone cuando existe amenaza o vulneración de derechos fundamentales distintos a la libertad individual?
+</h2>
+
+<label class="option">
+<input type="radio" name="q3">
+Hábeas corpus
+</label>
+
+<label class="option">
+<input type="radio" name="q3">
+Acción popular
+</label>
+
+<label class="option">
+<input type="radio" name="q3">
+Proceso de amparo
+</label>
+
+<label class="option">
+<input type="radio" name="q3">
+Hábeas data
+</label>
+</div>
+
+<div class="question">
+<h2>
+4. En Derecho Civil, ¿qué requisito es esencial para la validez de un acto jurídico?
+</h2>
+
+<label class="option">
+<input type="radio" name="q4">
+Simpatía entre las partes
+</label>
+
+<label class="option">
+<input type="radio" name="q4">
+Capacidad del agente
+</label>
+
+<label class="option">
+<input type="radio" name="q4">
+Relación sentimental
+</label>
+
+<label class="option">
+<input type="radio" name="q4">
+Interés económico elevado
+</label>
+</div>
+
+<div class="question">
+<h2>
+5. Después de analizar pruebas, argumentos y emociones… ¿qué sentencia corresponde para la persona que poco a poco se robó tu atención? ❤️
+</h2>
+
+<label class="option">
+<input type="radio" name="q5">
+Absolución inmediata
+</label>
+
+<label class="option">
+<input type="radio" name="q5">
+Prisión preventiva emocional
+</label>
+
+<label class="option">
+<input type="radio" name="q5">
+Cadena perpetua en tu corazón ❤️
+</label>
+
+<label class="option">
+<input type="radio" name="q5">
+Investigación adicional
+</label>
+</div>
+
+<div class="question" style="border:2px solid rgba(255,255,255,0.15);">
+
+<h2>🎵 Reto Final: La canción especial</h2>
+
+<p style="margin-bottom:20px; color:#ffe6f7; line-height:1.8;">
+Esta fue la primera canción que te dediqué… ❤️
+</p>
+
+<input
+type="text"
+id="respuestaCancion"
+placeholder="Escribe aquí el nombre de la canción..."
+>
+
+<p id="mensajeError">
+Hmm... parece que esa no era 😌 inténtalo otra vez.
+</p>
+
+</div>
+
+<button class="btn" onclick="mostrarCarta()">
+Emitir Veredicto ❤️
+</button>
+
+<div class="final-message" id="carta">
+
+<h2>📜 Carta Especial</h2>
+
+<p>
+
+Princesa ❤️
+<br><br>
+
+No sé exactamente en qué momento empezaste a volverte tan importante para mí, pero sí sé que desde que llegaste hay cosas que ya no se sienten igual. Mis días tienen más emoción cuando hablo contigo, sonrío más de lo normal y hasta me descubro pensando en ti cuando menos lo espero.
+<br><br>
+
+Tal vez tú dices que eres complicada, que tienes defectos o un carácter difícil… pero sinceramente, hasta eso me gusta de ti, porque te hace única. Y créeme, en un mundo donde todo parece tan vacío y pasajero, encontrar a alguien que te haga sentir de verdad es algo demasiado raro.
+<br><br>
+
+Me gusta tu inteligencia, tu manera de expresarte, la pasión que tienes por lo que haces y esa forma tan tuya de hacerme sentir nervioso y tranquilo al mismo tiempo. Contigo las conversaciones no se sienten pesadas, al contrario… siento que podría pasar horas escuchándote sin cansarme jamás.
+<br><br>
+
+Y quiero que sepas algo: no estoy aquí para jugar contigo ni para hacerte daño. Si algún día llego a ocupar un lugar bonito en tu corazón, prometo cuidarlo de verdad, porque hay personas que aparecen una vez en la vida y tú tienes esa clase de esencia que no se reemplaza fácilmente.
+<br><br>
+
+Quizá todavía estamos escribiendo apenas el inicio de esta historia… pero si te soy sincero, eres de esas personas con las que sí dan ganas de intentar algo bonito, real y tranquilo ❤️
+
+<div class="signature">
+Con cariño,<br>
+El chico al que poco a poco le estás robando el corazón.
+</div>
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function mostrarCarta(){
+
+const respuesta=document
+.getElementById('respuestaCancion')
+.value
+.trim()
+.toLowerCase();
+
+const posiblesRespuestas=[
+'la razon',
+'la razón',
+'la razon de los caligaris',
+'la razón de los caligaris'
+];
+
+if(posiblesRespuestas.includes(respuesta)){
+
+document
+.getElementById('mensajeError')
+.style.display='none';
+
+document
+.getElementById('carta')
+.style.display='block';
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:'smooth'
+});
+
+}else{
+
+document
+.getElementById('mensajeError')
+.style.display='block';
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
